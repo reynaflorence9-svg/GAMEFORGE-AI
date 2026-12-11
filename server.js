@@ -19,7 +19,8 @@ try {
 } catch (error) {
   if (error.code !== "ENOENT") throw error;
 }
-\nconst port = Number(process.env.PORT || 3000);
+
+const port = Number(process.env.PORT || 3000);
 const mime = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=utf-8", ".js":"text/javascript; charset=utf-8", ".json":"application/json; charset=utf-8", ".svg":"image/svg+xml" };
 
 function json(res, status, data) {
