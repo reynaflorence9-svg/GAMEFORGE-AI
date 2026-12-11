@@ -104,7 +104,8 @@ const server = http.createServer(async (req,res) => {
     }
     if (req.method === "GET" && req.url === "/api/health") return json(res,200,{ok:true,aiConfigured:Boolean(process.env.AI_API_KEY)});
     if (req.method !== "GET" && req.method !== "HEAD") return json(res,405,{error:"Method not allowed"});
-    const pathname = req.url === "/" ? "/index.html" : decodeURIComponent((req.url||"/").split("?")[0]);
+    const requestPath = decodeURIComponent((req.url || "/").split("?")[0]);
+    const pathname = requestPath === "/" ? "/index.html" : requestPath;
     const safePath = normalize(pathname).replace(/^([.][.][/\\])+/, "");
     const filePath = join(publicDir, safePath);
     if (!filePath.startsWith(publicDir)) return json(res,403,{error:"Forbidden"});
